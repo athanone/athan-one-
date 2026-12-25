@@ -549,7 +549,137 @@
       </div>
     </div>
   </section>
+  <!-- SCREEN 5: SYSTEM SETTINGS & ROLE ACCESS CONTROL -->
+  <section id="screen-settings" class="screen app-container">
+    <div class="workspace-back">
+      <button class="btn-outline" onclick="closeSettingsScreen()">&larr; Back to Command Center</button>
+    </div>
 
+    <div class="page-header">
+      <div>
+        <span class="badge-pill">GOVERNANCE &amp; ACCESS CONTROL</span>
+        <h2>System Settings &amp; Stakeholder Directory</h2>
+        <p class="sub-text">Manage executive credentials, subsidiary leadership, and stakeholder onboarding.</p>
+      </div>
+    </div>
+
+    <!-- 1. PROFILE & PASSWORD EDITOR (Visible to Founder & Managers) -->
+    <div class="panel-card" style="margin-bottom: 24px;">
+      <h3>Executive Profile &amp; Security</h3>
+      <p class="sub-text">Update your display name and login credentials.</p>
+      <div class="finance-form-grid" style="margin-top: 16px;">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="set-user-name" placeholder="e.g., Founder / CEO">
+        </div>
+        <div class="form-group">
+          <label>Role / Title</label>
+          <input type="text" id="set-user-role" disabled>
+        </div>
+        <div class="form-group">
+          <label>New Password</label>
+          <input type="password" id="set-user-pass" placeholder="Enter new password">
+        </div>
+      </div>
+      <div class="finance-form-actions">
+        <button class="btn-primary btn-sm" onclick="saveProfileSettings()">Save Credentials</button>
+      </div>
+    </div>
+
+    <!-- 2. FOUNDER ONLY: ADD SUBSIDIARY MANAGERS -->
+    <div id="founder-only-panel" class="panel-card" style="margin-bottom: 24px; border-left: 4px solid #C59B27;">
+      <h3>Add Subsidiary Manager (Founder Access)</h3>
+      <p class="sub-text">Appoint a manager and assign them to a specific Athan subsidiary.</p>
+      <div class="finance-form-grid" style="margin-top: 16px;">
+        <div class="form-group">
+          <label>Manager Full Name</label>
+          <input type="text" id="mgr-name" placeholder="e.g., Sarah Namukasa">
+        </div>
+        <div class="form-group">
+          <label>Assigned Subsidiary</label>
+          <select id="mgr-subsidiary">
+            <option value="Athan Property Development">Athan Property Development</option>
+            <option value="Athan Advisory Services">Athan Advisory Services</option>
+            <option value="Athan Laundry Services">Athan Laundry Services</option>
+            <option value="Athan Construction Services">Athan Construction Services</option>
+            <option value="Athan Feed Mills">Athan Feed Mills</option>
+            <option value="Athan Poultry Services">Athan Poultry Services</option>
+            <option value="Athan Logistics">Athan Logistics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Manager Login Email / ID</label>
+          <input type="text" id="mgr-email" placeholder="sarah@athancorp.com">
+        </div>
+        <div class="form-group">
+          <label>Temporary Password</label>
+          <input type="password" id="mgr-pass" placeholder="Set initial password">
+        </div>
+      </div>
+      <div class="finance-form-actions">
+        <button class="btn-navy" onclick="addSubsidiaryManager()">+ Appoint Subsidiary Manager</button>
+      </div>
+    </div>
+
+    <!-- 3. SUBSIDIARY MANAGER & FOUNDER: ADD INVESTORS, WORKERS & STAKEHOLDERS -->
+    <div class="panel-card" style="margin-bottom: 24px;">
+      <h3>Add Investors, Workers &amp; Stakeholders</h3>
+      <p class="sub-text">Onboard personnel, equity investors, and key partners under your subsidiary.</p>
+      <div class="finance-form-grid" style="margin-top: 16px;">
+        <div class="form-group">
+          <label>Stakeholder Full Name</label>
+          <input type="text" id="stk-name" placeholder="Full Name or Entity">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="stk-type">
+            <option value="Investor">Investor / Shareholder</option>
+            <option value="Worker">Worker / Staff</option>
+            <option value="Supplier">Key Supplier / Vendor</option>
+            <option value="Board / Partner">Strategic Stakeholder</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Subsidiary</label>
+          <select id="stk-subsidiary">
+            <option value="Athan Property Development">Athan Property Development</option>
+            <option value="Athan Advisory Services">Athan Advisory Services</option>
+            <option value="Athan Laundry Services">Athan Laundry Services</option>
+            <option value="Athan Construction Services">Athan Construction Services</option>
+            <option value="Athan Feed Mills">Athan Feed Mills</option>
+            <option value="Athan Poultry Services">Athan Poultry Services</option>
+            <option value="Athan Logistics">Athan Logistics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Contact / Equity / Role Note</label>
+          <input type="text" id="stk-note" placeholder="e.g., +256 700... or 15% Equity">
+        </div>
+      </div>
+      <div class="finance-form-actions">
+        <button class="btn-primary btn-sm" onclick="addStakeholder()">+ Register Stakeholder</button>
+      </div>
+    </div>
+
+    <!-- 4. ACTIVE DIRECTORY TABLE -->
+    <div class="panel-card">
+      <h3>Registered Leadership &amp; Stakeholders</h3>
+      <div class="table-responsive" style="margin-top: 15px;">
+        <table class="erp-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role / Category</th>
+              <th>Subsidiary</th>
+              <th>Details / Contact</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="stakeholder-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
   <!-- ADD NEW SUBSIDIARY MODAL -->
   <div id="addSubModal" class="modal">
     <div class="modal-content">
