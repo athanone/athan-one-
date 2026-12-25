@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATHAN ONE – Intelligent Enterprise Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="display: block !important; margin: 0; padding: 0;">
+
+
+  <!-- SCREEN 1: LANDING PAGE -->
+  <section id="screen-landing" class="screen active">
+    <div class="landing-box">
+      <img src="logo.jpg" alt="ATHAN CORP Logo" class="landing-logo">
+      <div class="badge-pill">ENTERPRISE DIGITAL OPERATING SYSTEM</div>
+      <h1>ATHAN ONE</h1>
+      <p class="tagline">INTEGRITY. INNOVATION. IMPACT.</p>
+      <p class="landing-desc">
+        The centralized AI-powered ERP and executive command platform for 
+        <strong>Athan Corp</strong> and all subsidiaries.
+      </p>
+      <button class="btn-primary btn-large" onclick="goToScreen('screen-login')">
+        Enter Athan ONE &rarr;
+      </button>
+    </div>
+    <footer class="exec-footer">
+      <p>&copy; 2026 <strong>ATHAN CORP</strong>. EXCLUSIVE INTELLECTUAL PROPERTY. ALL RIGHTS RESERVED.</p>
+    </footer>
+  </section>
+
+  <!-- SCREEN 2: SECURE ROLE-BASED LOGIN & MFA GATEWAY -->
+  <section id="screen-login" class="screen">
+    <div class="login-card">
+      <img src="logo.jpg" alt="ATHAN CORP" class="login-logo">
+      <h2>Athan ONE Secure Gateway</h2>
+      <p class="sub-text">Enterprise RBAC &amp; Multi-Factor Authentication</p>
+
+      <div id="login-form-box">
+        <div class="form-group">
+          <label>Select Access Role</label>
+          <select id="roleSelect" onchange="updateDemoCredentials()">
+            <option value="Founder / CEO (Super Admin)">Founder / CEO (Master Super Admin)</option>
+            <option value="Group Director">Group Director</option>
+            <option value="Subsidiary Manager">Subsidiary Manager</option>
+            <option value="Investor / Board">Investor / Board Member</option>
+          </select>
+        </div>
+          <div class="form-group" id="managerSubGroup" style="display: none;">
+          <label>Assigned Subsidiary</label>
+          <select id="managerSubSelect">
+            <option value="Athan Property Development">Athan Property Development</option>
+            <option value="Athan Advisory Services">Athan Advisory Services</option>
+            <option value="Athan Laundry Services">Athan Laundry Services</option>
+            <option value="Athan Construction Services">Athan Construction Services</option>
+            <option value="Athan Feed Mills">Athan Feed Mills</option>
+            <option value="Athan Poultry Services">Athan Poultry Services</option>
+            <option value="Athan Logistics">Athan Logistics</option>
+          </select>
+        </div>
+
+
+        <div class="form-group">
+          <label>Corporate Email</label>
+          <input type="email" id="loginEmail" value="founder@athancorp.com">
+        </div>
+
+        <div class="form-group">
+          <label>Password &amp; MFA Security Key</label>
+          <input type="password" id="loginPass" value="••••••••••••">
+        </div>
+
+        <button class="btn-primary full-width" onclick="handleLogin()">
+          Authenticate &amp; Launch Workspace
+        </button>
+
+        <div class="login-links">
+          <a href="#" onclick="toggleRecovery(true); return false;">Password Recovery</a>
+          <span>&bull;</span>
+          <a href="#" onclick="goToScreen('screen-landing'); return false;">&larr; Back to Landing</a>
+        </div>
+      </div>
+
+      <div id="recovery-box" style="display: none;">
+        <h3>Master Credential Recovery</h3>
+        <p class="sub-text">Enter your registered executive email to receive an encrypted MFA reset token.</p>
+        <div class="form-group">
+          <input type="email" placeholder="founder@athancorp.com">
+        </div>
+        <button class="btn-primary full-width" onclick="alert('Encrypted recovery token dispatched. Founder Audit Log updated.'); toggleRecovery(false);">
+          Send Encrypted Recovery Link
+        </button>
+        <div class="login-links">
+          <a href="#" onclick="toggleRecovery(false); return false;">&larr; Return to Login</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP NAVIGATION BAR -->
+<nav id="top-nav" class="top-nav" style="display: none;">
+   
+
+    <div class="nav-left" onclick="goToScreen('screen-dashboard')">
+      <img src="logo.jpg" alt="Athan Corp" class="nav-logo">
+      <div>
+        <span class="nav-brand">ATHAN ONE</span>
+        <span class="nav-sub">ENTERPRISE OS</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <select id="currencyToggle" class="currency-select" onchange="changeDisplayCurrency()">
+        <option value="USD">Currency: USD ($)</option>
+        <option value="UGX">Currency: UGX (Shs)</option>
+      </select>
+      <span id="activeRoleBadge" class="role-badge">Founder / CEO (Super Admin)</span>
+      <button class="btn-outline" onclick="toggleAI()">&#10024; Athan AI</button>
+      <button id="btnResetData" class="btn-outline" onclick="resetPlatformData()">Reset Data</button>
+      <button class="btn-navy" onclick="logout()">Sign Out</button>
+    </div>
+
+</nav>
+
+
+  <!-- SCREEN 3: MAIN EXECUTIVE DASHBOARD -->
+  <section id="screen-dashboard" class="screen app-container">
+    <div class="page-header">
+      <div>
+        <h2>Executive Command Center</h2>
+        <p class="sub-text">Centralized oversight across all Athan Corp companies, finances, and AI intelligence.</p>
+      </div>
+          <button id="btnAddSubsidiary" class="btn-primary" onclick="openAddModal()">+ Add New Subsidiary</button>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn-outline" onclick="exportExecutiveReport()">📄 Export Board Report (PDF)</button>
+        <button id="btnAddSubsidiary" class="btn-primary" onclick="openAddModal()">+ Add New Subsidiary</button>
+      </div>
+    
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">ACTIVE SUBSIDIARIES</span>
+        <strong class="kpi-value" id="kpiSubsidiaryCount">7</strong>
+        <span class="kpi-trend positive">100% Operational</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">GROUP REVENUE (YTD)</span>
+        <strong class="kpi-value">$14.8M</strong>
+        <span class="kpi-trend positive">+18.4% vs Last Year</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">PENDING FOUNDER APPROVALS</span>
+        <strong class="kpi-value" id="kpiApprovalCount">2</strong>
+        <span class="kpi-trend gold">Requires Super Admin Sign-Off</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">CYBERSECURITY &amp; AI STATUS</span>
+        <strong class="kpi-value">SHIELD ACTIVE</strong>
+        <span class="kpi-trend positive">Zero Threats &bull; Encrypted</span>
+      </div>
+    </div>
+
+    <div class="section-title-row">
+      <h3>ATHAN CORP SUBSIDIARY WORKSPACES</h3>
+      <span class="sub-text">Select any company logo to enter its dedicated ERP workspace</span>
+    </div>
+
+    <div id="subsidiaryGrid" class="subsidiary-grid"></div>
+
+    <!-- FINANCE, ACCOUNTING & FOUNDER PAYMENT CONTROL MODULE -->
+    <div class="panel-card finance-erp-panel">
+      <div class="finance-header-row">
+        <div>
+          <span class="badge-pill">AUDITABLE ERP LEDGER &amp; PAYMENT GATEWAY</span>
+          <h3>Group Finance, Accounting &amp; Disbursement Control</h3>
+          <p class="sub-text">Disbursements &ge; $10,000 automatically lock for mandatory Founder/CEO authorization.</p>
+        </div>
+                <button id="btnRecordTx" class="btn-primary" onclick="toggleFinanceForm()">+ Record Transaction / Payout</button>
+
+      </div>
+
+      <div id="financeFormBox" class="finance-form-box" style="display: none;">
+        <div class="finance-form-grid">
+          <div class="form-group">
+            <label>Subsidiary</label>
+            <select id="txSubsidiary">
+              <option value="Athan Property Development">Athan Property Development</option>
+              <option value="Athan Advisory Services">Athan Advisory Services</option>
+              <option value="Athan Laundry Services">Athan Laundry Services</option>
+              <option value="Athan Construction Services">Athan Construction Services</option>
+              <option value="Athan Feed Mills">Athan Feed Mills</option>
+              <option value="Athan Poultry Services">Athan Poultry Services</option>
+              <option value="Athan Logistics">Athan Logistics</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Transaction Type</label>
+            <select id="txType">
+              <option value="Disbursement">Vendor Payout / Disbursement</option>
+              <option value="Revenue">Client Payment / Revenue</option>
+            </select>
+          </div>
+                    <div class="form-group">
+            <label>Entry Currency</label>
+            <select id="txCurrency">
+              <option value="USD">USD ($)</option>
+              <option value="UGX">UGX (Ugandan Shillings)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount</label>
+            <input type="number" id="txAmount" placeholder="e.g., 15000 or 55000000">
+          </div>
+
+          <div class="form-group">
+            <label>Amount (USD)</label>
+            <input type="number" id="txAmount" placeholder="e.g., 15000">
+          </div>
+        </div>
+        <div class="finance-form-actions">
+          <button class="btn-primary" onclick="submitTransaction()">Submit to Auditable Ledger</button>
+          <button class="btn-outline" onclick="toggleFinanceForm()">Cancel</button>
+        </div>
+      </div>
+
+      <div class="ledger-filter-bar">
+        <label for="ledgerFilter"><strong>Filter Ledger:</strong></label>
+        <select id="ledgerFilter" onchange="renderLedger()">
+          <option value="ALL">All Subsidiaries &amp; Transactions</option>
+          <option value="PENDING">Pending Founder Authorization Only</option>
+          <option value="Athan Property Development">Athan Property Development</option>
+          <option value="Athan Advisory Services">Athan Advisory Services</option>
+          <option value="Athan Laundry Services">Athan Laundry Services</option>
+          <option value="Athan Construction Services">Athan Construction Services</option>
+          <option value="Athan Feed Mills">Athan Feed Mills</option>
+          <option value="Athan Poultry Services">Athan Poultry Services</option>
+          <option value="Athan Logistics">Athan Logistics</option>
+        </select>
+      </div>
+
+      <div class="table-responsive">
+        <table class="erp-table">
+          <thead>
+            <tr>
+              <th>TX ID</th>
+              <th>Subsidiary</th>
+              <th>Description</th>
+              <th>Type</th>
+              <th id="ledgerAmountHeader">Amount (USD)</th>
+
+              <th>Governance Status</th>
+              <th>Founder Control</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- IMMUTABLE FOUNDER AUDIT LOG -->
+   <div id="founderAuditPanel" class="panel-card">
+
+      <h3>Immutable Founder Audit Log</h3>
+      <p class="sub-text">Real-time ledger of administrative, security, and financial actions.</p>
+      <ul id="auditLogList" class="audit-list">
+        <li><span>[System]</span> Enterprise encryption &amp; MFA verified for Founder/CEO session.</li>
+        <li><span>[Governance]</span> Master IP &amp; repository lock confirmed under Athan Corp.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: INDIVIDUAL SUBSIDIARY WORKSPACE -->
+  <section id="screen-workspace" class="screen app-container">
+    <div class="workspace-back">
+      <button class="btn-outline" onclick="goToScreen('screen-dashboard')">&larr; Back to All Subsidiaries</button>
+    </div>
+
+    <div class="workspace-banner">
+      <img id="wsLogo" src="" alt="Subsidiary Logo" class="ws-logo">
+      <div class="ws-header-info">
+        <span class="badge-pill">SUBSIDIARY ERP WORKSPACE</span>
+        <h2 id="wsTitle">Company Name</h2>
+        <p id="wsTagline" class="tagline">TAGLINE</p>
+      </div>
+    </div>
+
+    <div class="ws-tabs">
+      <button class="tab-btn active" onclick="switchWsTab('overview', this)">Profile, Vision &amp; Business Plan</button>
+      <button class="tab-btn" onclick="switchWsTab('operations', this)">Services &amp; Operations</button>
+      <button class="tab-btn" onclick="switchWsTab('erp', this)">Finance, HR &amp; Documents</button>
+    </div>
+
+    <div id="tab-overview" class="ws-tab-content active">
+      <div class="ws-grid-2">
+        <div class="panel-card">
+          <h3>Company Profile</h3>
+          <p id="wsProfile" class="body-copy"></p>
+          <h4 class="gold-heading">Strategic Vision</h4>
+          <p id="wsVision" class="body-copy"></p>
+          <h4 class="gold-heading">Core Mission</h4>
+          <p id="wsMission" class="body-copy"></p>
+        </div>
+        <div class="panel-card">
+          <h3>20-Year Scalable Business Plan</h3>
+          <ul id="wsPlanList" class="styled-list"></ul>
+          <div class="kpi-mini-row">
+            <div><span>Annual Target</span><strong id="wsRevenue">$2.4M</strong></div>
+            <div><span>Active Projects</span><strong id="wsProjects">14</strong></div>
+            <div><span>Staff Count</span><strong id="wsStaff">48</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <div id="tab-operations" class="ws-tab-content">
+      <div class="ws-grid-2" style="margin-bottom: 22px;">
+        <div class="panel-card">
+          <h3>Core Services &amp; Capabilities</h3>
+          <ul id="wsServicesList" class="styled-list"></ul>
+        </div>
+        <div class="panel-card">
+          <h3 id="wsModuleTitle">Specialized ERP Operations Module</h3>
+          <p id="wsModuleDesc" class="body-copy"></p>
+          <button class="btn-primary" onclick="toggleAI()">Ask Athan AI to Generate Operational Report</button>
+        </div>
+      </div>
+
+      <!-- Specialized Live Subsidiary Operations Table -->
+      <div class="panel-card">
+        <div class="finance-header-row">
+          <div>
+            <span class="badge-pill">LIVE SUBSIDIARY TELEMETRY &amp; OPERATIONS</span>
+            <h3 id="wsOpsTableTitle">Operational Tracking Ledger</h3>
+            <p class="sub-text">Real-time field, plant, and site metrics synced to Athan ONE.</p>
+          </div>
+          <button id="btnAddOpRecord" class="btn-primary" onclick="toggleOpForm()">+ Log Operational Record</button>
+        </div>
+
+        <!-- Interactive Add Operational Record Form -->
+        <div id="opFormBox" class="finance-form-box" style="display: none;">
+          <div class="finance-form-grid">
+            <div class="form-group">
+              <label id="opLabel1">Unit / Batch / Site</label>
+              <input type="text" id="opField1" placeholder="e.g., Silo A-01 or Kabale Highway Site">
+            </div>
+            <div class="form-group">
+              <label id="opLabel2">Metric / Output</label>
+              <input type="text" id="opField2" placeholder="e.g., 42 Tons Broiler Mash or 78% Complete">
+            </div>
+            <div class="form-group">
+              <label id="opLabel3">Quality / Supervisor</label>
+              <input type="text" id="opField3" placeholder="e.g., 11.8% Moisture / Eng. Mugisha">
+            </div>
+            <div class="form-group">
+              <label>Operational Status</label>
+              <select id="opFieldStatus">
+                <option value="OPTIMAL">OPTIMAL / ON TRACK</option>
+                <option value="ATTENTION">NEEDS REVIEW</option>
+              </select>
+            </div>
+          </div>
+          <div class="finance-form-actions">
+            <button class="btn-primary" onclick="submitOpRecord()">Save Operational Entry</button>
+            <button class="btn-outline" onclick="toggleOpForm()">Cancel</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="erp-table">
+            <thead>
+              <tr id="wsOpsTableHead"></tr>
+            </thead>
+            <tbody id="wsOpsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+      <!-- Subsidiary Procurement & Supply Requisition Module -->
+      <div class="panel-card" style="margin-top: 22px;">
+        <div class="finance-header-row">
+          <div>
+            <span class="badge-pill">SUPPLY CHAIN &amp; CAPITAL PROCUREMENT</span>
+            <h3>Subsidiary Procurement &amp; Requisition Ledger</h3>
+            <p class="sub-text">Requisitions &ge; $10,000 (UGX 37M) automatically route to the Group Ledger for Founder authorization.</p>
+          </div>
+          <button id="btnAddProcure" class="btn-primary" onclick="toggleProcureForm()">+ New Purchase Requisition</button>
+        </div>
+
+        <!-- Interactive Procurement Form -->
+        <div id="procureFormBox" class="finance-form-box" style="display: none;">
+          <div class="finance-form-grid">
+            <div class="form-group">
+              <label>Item / Vendor Description</label>
+              <input type="text" id="procItemInput" placeholder="e.g., 50 Tons Grade-1 Yellow Maize (Kabale Agro)">
+            </div>
+            <div class="form-group">
+              <label>Procurement Category</label>
+              <select id="procCatInput">
+                <option value="Raw Materials & Feed">Raw Materials &amp; Feed</option>
+                <option value="Construction & Hardware">Construction &amp; Hardware</option>
+                <option value="Fleet, Fuel & Logistics">Fleet, Fuel &amp; Logistics</option>
+                <option value="Equipment & IT">Equipment &amp; IT</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Currency</label>
+              <select id="procCurrInput">
+                <option value="USD">USD ($)</option>
+                <option value="UGX">UGX (Shs)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Total Requisition Cost</label>
+              <input type="number" id="procAmountInput" placeholder="e.g., 14500">
+            </div>
+          </div>
+          <div class="finance-form-actions">
+            <button class="btn-primary" onclick="submitProcurement()">Submit Requisition &amp; Sync Ledger</button>
+            <button class="btn-outline" onclick="toggleProcureForm()">Cancel</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="erp-table">
+            <thead>
+              <tr>
+                <th>PO ID</th>
+                <th>Vendor &amp; Item</th>
+                <th>Category</th>
+                <th id="procCostHeader">Est. Cost (USD)</th>
+                <th>Governance Status</th>
+              </tr>
+            </thead>
+            <tbody id="wsProcureTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+
+
+    <div id="tab-erp" class="ws-tab-content">
+      <div class="ws-grid-2">
+               <div class="panel-card">
+          <div class="finance-header-row">
+            <div>
+              <h3>Staff Management (HR) &amp; Leadership</h3>
+              <p class="sub-text">Active personnel directory &amp; role assignments.</p>
+            </div>
+            <button id="btnAddStaff" class="btn-primary btn-sm" onclick="toggleHrForm()">+ Onboard Staff</button>
+          </div>
+
+          <!-- Interactive Staff Onboarding Form -->
+          <div id="hrFormBox" class="finance-form-box" style="display: none; margin-top: 14px;">
+            <div class="finance-form-grid">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="hrStaffName" placeholder="e.g., Eng. Grace Akankwasa">
+              </div>
+              <div class="form-group">
+                <label>Job Title / Role</label>
+                <input type="text" id="hrStaffRole" placeholder="e.g., Site Quantity Surveyor">
+              </div>
+              <div class="form-group">
+                <label>Department</label>
+                <select id="hrStaffDept">
+                  <option value="Operations & Field">Operations &amp; Field</option>
+                  <option value="Finance & Audit">Finance &amp; Audit</option>
+                  <option value="Executive & Management">Executive &amp; Management</option>
+                  <option value="Technical & Engineering">Technical &amp; Engineering</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Contract Type</label>
+                <select id="hrStaffStatus">
+                  <option value="Full-Time">Full-Time</option>
+                  <option value="Contract">Fixed-Term Contract</option>
+                  <option value="Associate">Associate / Consultant</option>
+                </select>
+              </div>
+            </div>
+            <div class="finance-form-actions">
+              <button class="btn-primary btn-sm" onclick="submitNewStaff()">Confirm Onboarding</button>
+              <button class="btn-outline btn-sm" onclick="toggleHrForm()">Cancel</button>
+            </div>
+          </div>
+
+          <ul id="wsStaffList" class="styled-list" style="margin-top: 14px;"></ul>
+        </div>
+
+               <div class="panel-card">
+          <div class="finance-header-row">
+            <div>
+              <h3>Corporate Document Vault &amp; Compliance</h3>
+              <p class="sub-text">AES-256 encrypted contracts, budgets &amp; SOPs.</p>
+            </div>
+            <button id="btnAddDoc" class="btn-primary btn-sm" onclick="toggleDocForm()">+ Register Document</button>
+          </div>
+
+          <!-- Interactive Document Registration Form -->
+          <div id="docFormBox" class="finance-form-box" style="display: none; margin-top: 14px;">
+            <div class="finance-form-grid">
+              <div class="form-group">
+                <label>Document Title</label>
+                <input type="text" id="docTitleInput" placeholder="e.g., Q4 Kabale Supply Contract">
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <select id="docCategoryInput">
+                  <option value="Finance & Budget">Finance &amp; Budget</option>
+                  <option value="Legal & Contracts">Legal &amp; Contracts</option>
+                  <option value="Operations & SOP">Operations &amp; SOP</option>
+                  <option value="Audit & Compliance">Audit &amp; Compliance</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Clearance Level</label>
+                <select id="docAccessInput">
+                  <option value="Executive & Management">Executive &amp; Management</option>
+                  <option value="Founder / Super Admin Only">Founder / Super Admin Only</option>
+                  <option value="Board & Investor Cleared">Board &amp; Investor Cleared</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Executive Summary / Notes</label>
+                <input type="text" id="docNotesInput" placeholder="e.g., Signed vendor SLA & milestone schedule">
+              </div>
+            </div>
+            <div class="finance-form-actions">
+              <button class="btn-primary btn-sm" onclick="submitNewDocument()">Encrypt &amp; Save Document</button>
+              <button class="btn-outline btn-sm" onclick="toggleDocForm()">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Category Filter Bar -->
+          <div class="ledger-filter-bar" style="margin-top: 12px;">
+            <label for="docFilterSelect"><strong>Filter:</strong></label>
+            <select id="docFilterSelect" onchange="renderWorkspaceDocs()">
+              <option value="ALL">All Classified Documents</option>
+              <option value="Finance & Budget">Finance &amp; Budget</option>
+              <option value="Legal & Contracts">Legal &amp; Contracts</option>
+              <option value="Operations & SOP">Operations &amp; SOP</option>
+              <option value="Audit & Compliance">Audit &amp; Compliance</option>
+            </select>
+          </div>
+
+          <ul id="wsDocList" class="audit-list" style="margin-top: 8px;"></ul>
+        </div>
+ 
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD NEW SUBSIDIARY MODAL -->
+  <div id="addSubModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeAddModal()">&times;</span>
+      <span class="badge-pill">FOUNDER SUPER ADMIN ACTION</span>
+      <h2>Register New Subsidiary</h2>
+      <p class="sub-text">Expand the Athan Corp ecosystem. Action is permanently recorded in the Audit Log.</p>
+      <div class="form-group">
+        <label>Subsidiary Name</label>
+        <input type="text" id="newSubName" placeholder="e.g., Athan Energy & Solar">
+      </div>
+      <div class="form-group">
+        <label>Corporate Tagline</label>
+        <input type="text" id="newSubTagline" placeholder="e.g., POWERING TOMORROW. SUSTAINABLY.">
+      </div>
+      <div class="form-group">
+        <label>Primary Industry &amp; Overview</label>
+        <input type="text" id="newSubDesc" placeholder="e.g., Renewable energy infrastructure and grid solutions.">
+      </div>
+      <button class="btn-primary full-width" onclick="addNewSubsidiary()">Authorize &amp; Create Workspace</button>
+    </div>
+  </div>
+  <!-- ENCRYPTED DOCUMENT VIEWER MODAL -->
+  <div id="docViewerModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeDocModal()">&times;</span>
+      <span class="badge-pill" id="docViewCategory">ENCRYPTED VAULT</span>
+      <h2 id="docViewTitle">Document Title</h2>
+      <p class="sub-text" id="docViewMeta">Clearance • Date • Hash</p>
+      <div class="finance-form-box" style="margin-top: 18px;">
+        <strong style="display: block; margin-bottom: 8px; color: #0A1D37;">Decrypted Executive Abstract:</strong>
+        <p id="docViewNotes" class="body-copy" style="margin: 0;"></p>
+      </div>
+      <button class="btn-navy full-width" style="margin-top: 16px;" onclick="closeDocModal()">Close &amp; Re-Lock Document</button>
+    </div>
+  </div>
+
+  <!-- ATHAN AI ASSISTANT DRAWER -->
+  <aside id="aiDrawer" class="ai-drawer">
+   <div class="ai-header">
+   <div>
+     <strong>✨ Athan AI Assistant</strong>
+     <span>Private Role-Scoped Intelligence</span>
+   </div>
+   <div style="display: flex; align-items: center; gap: 8px;">
+     <button class="btn-outline btn-sm" style="padding: 4px 10px; font-size: 11px;" onclick="clearUserAIChat()" title="Delete your chat history">Clear Chat</button>
+     <span class="close-btn" onclick="toggleAI()">&times;</span>
+   </div>
+ </div>
+
+    <div id="aiMessages" class="ai-messages">
+      <div class="ai-msg bot">
+        Welcome, Founder. I am connected to all 7 Athan Corp subsidiary ledgers, documents, and operational modules. Ask me for a financial summary, risk analysis, or report.
+      </div>
+    </div>
+    <div class="ai-prompts">
+      <button onclick="sendQuickPrompt('Summarize Q3 group financial performance')">Financial Summary</button>
+      <button onclick="sendQuickPrompt('Check pending Founder approvals & security status')">Governance Check</button>
+      <button onclick="sendQuickPrompt('Generate cross-subsidiary synergy insights')">Growth Insights</button>
+    </div>
+    <div class="ai-input-row">
+      <input type="text" id="aiInput" placeholder="Ask Athan AI anything..." onkeypress="if(event.key==='Enter') sendAIMessage()">
+      <button class="btn-primary" onclick="sendAIMessage()">Send</button>
+    </div>
+  </aside>
+
+  <script>
+    const subsidiaries = [
+      {
+        id: "property",
+        name: "ATHAN PROPERTY DEVELOPMENT",
+        tagline: "BUILDING SPACES. CREATING VALUE. ENRICHING LIVES.",
+        logo: "property.jpg",
+        revenue: "$3.4M",
+        projects: "9 Active Estates",
+        staff: "42",
+        profile: "Athan Property Development specializes in residential estates, commercial complexes, and mixed-use urban developments designed for lasting value.",
+        vision: "To be the premier real estate developer setting the benchmark for sustainable modern living.",
+        mission: "Delivering high-yield, architecturally sound properties that enrich communities and investor portfolios.",
+        plan: ["Phase 1: Smart residential gated communities", "Phase 2: Commercial office hubs & retail centers", "Phase 3: Regional property management & REIT expansion"],
+        services: ["Residential & Commercial Real Estate Development", "Land Acquisition & Master Planning", "Property & Facility Management"],
+        moduleTitle: "Property Management & Lease ERP Module",
+        moduleDesc: "Tracks unit occupancy, tenant leases, maintenance tickets, and real-time property valuation metrics.",
+        leadership: ["Managing Director – Real Estate Division", "Head of Architecture & Urban Planning", "Commercial Leasing Manager"]
+      },
+      {
+        id: "advisory",
+        name: "ATHAN ADVISORY SERVICES",
+        tagline: "INSIGHT. STRATEGY. GROWTH.",
+        logo: "advisory.jpg",
+        revenue: "$1.8M",
+        projects: "24 Client Mandates",
+        staff: "28",
+        profile: "Athan Advisory Services delivers strategic management consulting, corporate restructuring, and financial advisory across East Africa and beyond.",
+        vision: "Empowering enterprises with data-driven strategy to achieve resilient, multi-generational growth.",
+        mission: "Providing actionable insight, rigorous financial modeling, and governance excellence.",
+        plan: ["Phase 1: Corporate strategy & SME scaling", "Phase 2: Cross-border M&A and capital raising", "Phase 3: AI-assisted market intelligence practice"],
+        services: ["Corporate Strategy & Feasibility Studies", "Financial Restructuring & Capital Advisory", "Risk, Governance & Compliance Audits"],
+        moduleTitle: "CRM & Client Engagement Analytics Module",
+        moduleDesc: "Manages executive client mandates, billable advisory milestones, and predictive financial models.",
+        leadership: ["Managing Partner – Advisory", "Director of Corporate Finance", "Lead Strategy Consultant"]
+      },
+      {
+        id: "laundry",
+        name: "ATHAN LAUNDRY SERVICES",
+        tagline: "CLEANER TODAY. BETTER EVERYDAY.",
+        logo: "laundry.jpg",
+        revenue: "$950K",
+        projects: "18 Commercial Contracts",
+        staff: "54",
+        profile: "Athan Laundry Services operates high-capacity industrial and retail garment care facilities serving hotels, hospitals, and households.",
+        vision: "Redefining fabric care through eco-friendly technology, speed, and spotless quality.",
+        mission: "Delivering reliable, hygienic, and convenient laundry solutions every single day.",
+        plan: ["Phase 1: Automated central processing hubs", "Phase 2: Hospitality & healthcare B2B contracts", "Phase 3: Mobile express pickup & delivery network"],
+        services: ["Commercial Hotel & Hospital Linen Processing", "Executive Dry Cleaning & Garment Care", "Express Doorstep Pickup & Delivery"],
+        moduleTitle: "Order Tracking & Route Dispatch Module",
+        moduleDesc: "Monitors batch processing times, chemical inventory, B2B hotel contracts, and delivery schedules.",
+        leadership: ["General Manager – Laundry Operations", "Quality Assurance & Plant Supervisor", "B2B Client Relations Lead"]
+      },
+      {
+        id: "construction",
+        name: "ATHAN CONSTRUCTION SERVICES",
+        tagline: "BUILDING TODAY. CREATING TOMORROW.",
+        logo: "construction.jpg",
+        revenue: "$4.1M",
+          projects: "11 Infrastructure Sites",
+        staff: "135",
+        profile: "Athan Construction Services executes civil engineering, roadworks, industrial warehouses, and turnkey commercial construction.",
+        vision: "Engineering resilient infrastructure that powers economic transformation.",
+        mission: "Building safely, on schedule, and to uncompromising structural standards.",
+        plan: ["Phase 1: Turnkey building & civil works", "Phase 2: Heavy machinery fleet expansion", "Phase 3: Large-scale public-private infrastructure"],
+        services: ["Civil Engineering & Earthworks", "Commercial & Industrial Building Construction", "Structural Renovation & Project Management"],
+        moduleTitle: "Construction Projects & BOQ Cost Control Module",
+        moduleDesc: "Tracks Bills of Quantities (BOQ), site equipment utilization, contractor milestones, and safety logs.",
+        leadership: ["Director of Engineering & Projects", "Chief Quantity Surveyor", "Heavy Fleet & Site Safety Manager"]
+      },
+      {
+        id: "feedmills",
+        name: "ATHAN FEED MILLS",
+        tagline: "QUALITY FEED. HEALTHY LIVESTOCK. STRONG FUTURE.",
+        logo: "feedmills.jpg",
+        revenue: "$1.9M",
+        projects: "4 Milling Lines",
+        staff: "46",
+        profile: "Athan Feed Mills manufactures scientifically balanced poultry and livestock feeds engineered for optimal nutrition and feed conversion.",
+        vision: "Strengthening regional food security through precision animal nutrition.",
+        mission: "Producing consistent, nutrient-dense feeds from quality-tested raw grains.",
+        plan: ["Phase 1: Automated pellet & mash production", "Phase 2: Direct farmer & cooperative distribution", "Phase 3: Regional grain silo storage expansion"],
+        services: ["Broiler & Layer Poultry Feed Manufacturing", "Dairy & Livestock Nutritional Concentrates", "Grain Testing & Farmer Formulation Support"],
+        moduleTitle: "Feed Mill Operations & Silo Inventory Module",
+        moduleDesc: "Controls raw grain batching, nutritional formulas, silo moisture levels, and distributor orders.",
+        leadership: ["Plant Director – Feed Mills", "Chief Animal Nutritionist", "Raw Material Procurement Lead"]
+      },
+      {
+        id: "poultry",
+        name: "ATHAN POULTRY SERVICES",
+        tagline: "NOURISHING TODAY. FEEDING TOMORROW.",
+        logo: "poultry.jpg",
+        revenue: "$1.25M",
+        projects: "6 Breeder & Layer Farms",
+        staff: "62",
+        profile: "Athan Poultry Services integrates modern hatchery operations, commercial poultry farming, and cold-chain poultry distribution.",
+        vision: "Setting the gold standard in bio-secure, high-yield poultry production.",
+        mission: "Nourishing households and businesses with healthy, farm-fresh poultry products.",
+        plan: ["Phase 1: Bio-secure layer & broiler houses", "Phase 2: Automated hatchery & day-old chick supply", "Phase 3: Integrated cold-chain processing"],
+        services: ["Day-Old Chicks & Hatchery Supply", "Commercial Table Eggs & Broiler Production", "Veterinary & Poultry Farm Extension Support"],
+        moduleTitle: "Poultry Operations & Flock Health Module",
+        moduleDesc: "Monitors flock growth curves, feed conversion ratios (FCR), vaccination schedules, and daily egg yields.",
+        leadership: ["Head of Poultry Operations", "Lead Veterinary Officer", "Farm & Cold-Chain Distribution Manager"]
+      },
+      {
+        id: "logistics",
+        name: "ATHAN LOGISTICS",
+        tagline: "MOVING POSSIBILITIES. DELIVERING TRUST.",
+        logo: "logistics.jpg",
+        revenue: "$1.4M",
+        projects: "32 Fleet Vehicles",
+        staff: "58",
+        profile: "Athan Logistics provides end-to-end freight haulage, warehousing, and cross-border supply chain solutions across land and air corridors.",
+        vision: "Connecting markets seamlessly with reliable, technology-driven logistics.",
+        mission: "Delivering every shipment safely, transparently, and on schedule.",
+        plan: ["Phase 1: Domestic & regional heavy haulage", "Phase 2: Bonded warehousing & cold storage", "Phase 3: AI-optimized fleet & air-freight forwarding"],
+        services: ["Regional Freight & Heavy Cargo Haulage", "Warehousing & Inventory Fulfillment", "Air Freight Coordination & Customs Clearing"],
+        moduleTitle: "Logistics Fleet GPS & Supply Chain Module",
+        moduleDesc: "Provides live route tracking, fuel efficiency analytics, preventive fleet maintenance, and waybill logs.",
+        leadership: ["Director of Supply Chain & Logistics", "Fleet Operations Manager", "Warehousing & Customs Coordinator"]
+      }
+    ];
+
+    const ledgerTransactions = [
+      { id: "TX-9041", sub: "Athan Construction Services", desc: "Heavy Excavator Fleet Procurement", type: "Disbursement", amount: 185000, status: "PENDING" },
+      { id: "TX-9040", sub: "Athan Feed Mills", desc: "Grain Silo Automation Upgrade", type: "Disbursement", amount: 92500, status: "PENDING" },
+      { id: "TX-9039", sub: "Athan Property Development", desc: "Phase 2 Commercial Plot Milestone", type: "Revenue", amount: 240000, status: "CLEARED" },
+      { id: "TX-9038", sub: "Athan Logistics", desc: "Regional Fleet Diesel & Servicing", type: "Disbursement", amount: 6400, status: "CLEARED" },
+      { id: "TX-9037", sub: "Athan Poultry Services", desc: "Cold-Chain Breeder Stock Supply", type: "Revenue", amount: 38500, status: "CLEARED" }
+    ];
+
+    function goToScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      const nav = document.getElementById('top-nav');
+      nav.style.display = (screenId === 'screen-dashboard' || screenId === 'screen-workspace') ? 'flex' : 'none';
+      window.scrollTo(0, 0);
+    }
+
+    let currentUserRole = "Founder / CEO (Super Admin)";
+    let assignedSubsidiary = "ALL";
+
+    function updateDemoCredentials() {
+      const role = document.getElementById('roleSelect').value;
+      const emailInput = document.getElementById('loginEmail');
+      const mgrGroup = document.getElementById('managerSubGroup');
+
+      mgrGroup.style.display = (role === 'Subsidiary Manager') ? 'block' : 'none';
+
+      if (role.includes('Founder')) emailInput.value = 'founder@athancorp.com';
+      else if (role.includes('Director')) emailInput.value = 'director@athancorp.com';
+      else if (role.includes('Manager')) emailInput.value = 'manager@athancorp.com';
+      else emailInput.value = 'investor@athancorp.com';
+    }
+
+    function toggleRecovery(show) {
+      document.getElementById('login-form-box').style.display = show ? 'none' : 'block';
+      document.getElementById('recovery-box').style.display = show ? 'block' : 'none';
+    }
+
+    function applyRolePermissions() {
+      const isFounder = currentUserRole.includes("Founder");
+      const isManager = currentUserRole === "Subsidiary Manager";
+      const isInvestor = currentUserRole.includes("Investor");
+      renderUserAIChat();  
+
+      // Only Founder/CEO can register new subsidiaries or view the Master Audit Log
+      document.getElementById("btnAddSubsidiary").style.display = isFounder ? "inline-block" : "none";
+      document.getElementById("founderAuditPanel").style.display = isFounder ? "block" : "none";
+
+      // Investors have read-only access (cannot record new transactions)
+      document.getElementById("btnRecordTx").style.display = isInvestor ? "none" : "inline-block";
+      const btnAddStaff = document.getElementById("btnAddStaff");
+      if (btnAddStaff) btnAddStaff.style.display = isInvestor ? "none" : "inline-block";
+   const btnAddDoc = document.getElementById("btnAddDoc");
+   if (btnAddDoc) btnAddDoc.style.display = isInvestor ? "none" : "inline-block";
+        const btnAddProcure = document.getElementById("btnAddProcure");
+   if (btnAddProcure) btnAddProcure.style.display = isInvestor ? "none" : "inline-block";
+ 
+
+      // Lock Manager's subsidiary dropdown & ledger filter to their assigned company
+      const txSubSelect = document.getElementById("txSubsidiary");
+      const ledgerFilter = document.getElementById("ledgerFilter");
+
+      if (isManager) {
+        txSubSelect.value = assignedSubsidiary;
+        txSubSelect.disabled = true;
+        ledgerFilter.value = assignedSubsidiary;
+        ledgerFilter.disabled = true;
+      } else {
+        txSubSelect.disabled = false;
+        ledgerFilter.value = "ALL";
+        ledgerFilter.disabled = false;
+      }
+    }
+
+    function handleLogin() {
+      currentUserRole = document.getElementById('roleSelect').value;
+      assignedSubsidiary = (currentUserRole === 'Subsidiary Manager')
+        ? document.getElementById('managerSubSelect').value
+        : "ALL";
+
+      const badgeText = (assignedSubsidiary !== "ALL")
+        ? `${currentUserRole} (${assignedSubsidiary})`
+        : currentUserRole;
+
+      document.getElementById('activeRoleBadge').textContent = badgeText;
+      addAuditLog(`[RBAC Gateway] Session started as ${badgeText}.`);
+
+      applyRolePermissions();
+      renderSubsidiaries();
+      renderLedger();
+      goToScreen('screen-dashboard');
+    }
+
+    function logout() {
+      addAuditLog(`[RBAC Gateway] ${currentUserRole} signed out securely.`);
+      goToScreen('screen-landing');
+    }
+
+    function renderSubsidiaries() {
+      const grid = document.getElementById('subsidiaryGrid');
+      grid.innerHTML = '';
+
+      const visibleSubs = (assignedSubsidiary === "ALL")
+        ? subsidiaries
+        : subsidiaries.filter(s => s.name.toLowerCase() === assignedSubsidiary.toLowerCase());
+
+      visibleSubs.forEach(sub => {
+        const card = document.createElement('div');
+        card.className = 'sub-card';
+        card.onclick = () => openWorkspace(sub.id);
+        card.innerHTML = `
+          <img src="${sub.logo}" alt="${sub.name}">
+          <h4>${sub.name}</h4>
+          <p>${sub.tagline}</p>
+          <span class="enter-link">Open Workspace &rarr;</span>
+        `;
+        grid.appendChild(card);
+      });
+      document.getElementById('kpiSubsidiaryCount').textContent = visibleSubs.length;
+    }
+
+
+    function toggleFinanceForm() {
+      const box = document.getElementById("financeFormBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+        let activeCurrency = "USD";
+    const UGX_RATE = 3700; // 1 USD = 3,700 UGX
+
+    function formatMoney(usdAmount) {
+      if (activeCurrency === "UGX") {
+        return "UGX " + Math.round(usdAmount * UGX_RATE).toLocaleString();
+      }
+      return "$" + usdAmount.toLocaleString(undefined, { maximumFractionDigits: 0 });
+    }
+
+    function formatCompactCurrency(usdString) {
+      // Parses strings like "$2.4M" or "$850K" into exact USD and converts cleanly
+      const cleaned = String(usdString).replace(/[$,\s]/g, "").toUpperCase();
+      let usdVal = parseFloat(cleaned) || 0;
+      if (cleaned.endsWith("B")) usdVal *= 1e9;
+      else if (cleaned.endsWith("M")) usdVal *= 1e6;
+      else if (cleaned.endsWith("K")) usdVal *= 1e3;
+
+      if (activeCurrency === "UGX") {
+        const ugxVal = usdVal * UGX_RATE;
+        if (ugxVal >= 1e9) return `UGX ${(ugxVal / 1e9).toFixed(2)}B`;
+        if (ugxVal >= 1e6) return `UGX ${(ugxVal / 1e6).toFixed(1)}M`;
+        return `UGX ${Math.round(ugxVal).toLocaleString()}`;
+      }
+      return usdString;
+    }
+
+    function changeDisplayCurrency() {
+      activeCurrency = document.getElementById("currencyToggle").value;
+      const amountHeader = document.getElementById("ledgerAmountHeader");
+      if (amountHeader) amountHeader.textContent = `Amount (${activeCurrency})`;
+
+      // 1. Update Main Dashboard Group Revenue KPI
+      const revKpi = document.querySelectorAll(".kpi-value")[1];
+      if (revKpi) {
+        revKpi.textContent = formatCompactCurrency("$14.8M");
+      }
+
+      // 2. Update Open Subsidiary Workspace Annual Target KPI (if open)
+      if (activeWorkspaceId) {
+        const sub = subsidiaries.find(s => s.id === activeWorkspaceId);
+        const wsRevEl = document.getElementById("wsRevenue");
+        if (sub && wsRevEl) {
+          wsRevEl.textContent = formatCompactCurrency(sub.revenue);
+        }
+      }
+
+      // 3. Re-render Ledger Table in new currency
+      renderLedger();
+   renderWorkspaceProcurement();
+     
+
+
+ renderUserAIChat();      
+
+      addAuditLog(`[Multi-Currency] Switched executive display currency to ${activeCurrency} (Rate: 1 USD = ${UGX_RATE.toLocaleString()} UGX).`);
+    }
+ 
+
+    function submitTransaction() {
+      const sub = document.getElementById("txSubsidiary").value;
+      const type = document.getElementById("txType").value;
+      const desc = document.getElementById("txDesc").value.trim();
+      const entryCurrency = document.getElementById("txCurrency").value;
+      const rawAmount = parseFloat(document.getElementById("txAmount").value);
+
+      if (!desc || isNaN(rawAmount) || rawAmount <= 0) {
+        return alert("Please enter a valid description and positive amount.");
+      }
+
+      // Normalize to USD internally for unified group reporting
+      const usdAmount = entryCurrency === "UGX" ? (rawAmount / UGX_RATE) : rawAmount;
+
+      // Governance Rule: Disbursements >= $10,000 (or UGX 37,000,000) require Founder sign-off
+      const requiresFounder = (type === "Disbursement" && usdAmount >= 10000);
+      const status = requiresFounder ? "PENDING" : "CLEARED";
+      const txId = "TX-" + Math.floor(9042 + Math.random() * 900);
+
+      ledgerTransactions.unshift({ id: txId, sub, desc, type, amount: usdAmount, status });
+
+      document.getElementById("txDesc").value = "";
+      document.getElementById("txAmount").value = "";
+      toggleFinanceForm();
+      renderLedger();
+
+      const loggedAmt = entryCurrency === "UGX"
+        ? `UGX ${rawAmount.toLocaleString()}`
+        : `$${rawAmount.toLocaleString()}`;
+      addAuditLog(`[Finance ERP] Recorded ${txId} (${sub}: ${loggedAmt}) — Status: ${status}.`);
+    }
+
+    function authorizeTx(txId, decision) {
+      const tx = ledgerTransactions.find(t => t.id === txId);
+      if (!tx) return;
+      tx.status = decision;
+      renderLedger();
+      addAuditLog(`[Founder Payment Control] ${decision} ${txId} (${formatMoney(tx.amount)} for ${tx.sub}).`);
+    }
+
+    function renderLedger() {
+      const tbody = document.getElementById("ledgerTableBody");
+      const filter = document.getElementById("ledgerFilter").value;
+      if (!tbody) return;
+
+      tbody.innerHTML = "";
+      let pendingCount = 0;
+
+      ledgerTransactions.forEach(tx => {
+        if (tx.status === "PENDING") pendingCount++;
+        if (filter === "PENDING" && tx.status !== "PENDING") return;
+        if (filter !== "ALL" && filter !== "PENDING" && tx.sub !== filter) return;
+
+        const isIncome = tx.type === "Revenue";
+        const badgeClass = tx.status === "PENDING" ? "status-pending" : (tx.status === "REJECTED" ? "status-rejected" : "status-cleared");
+
+        const isFounder = currentUserRole.includes("Founder");
+        let actionHtml = `<span class="sub-text">Audited &amp; Locked</span>`;
+        if (tx.status === "PENDING") {
+          actionHtml = isFounder
+            ? `<button class="btn-primary btn-sm" onclick="authorizeTx('${tx.id}', 'AUTHORIZED')">Authorize</button>
+               <button class="btn-outline btn-sm" onclick="authorizeTx('${tx.id}', 'REJECTED')">Reject</button>`
+            : `<span class="status-pill status-pending">Awaiting Founder Sign-Off</span>`;
+        }
+ 
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${tx.id}</strong></td>
+            <td>${tx.sub}</td>
+            <td>${tx.desc}</td>
+            <td>${tx.type}</td>
+            <td class="${isIncome ? 'amt-in' : 'amt-out'}">${isIncome ? '+' : '-'}${formatMoney(tx.amount)}</td>
+            <td><span class="status-pill ${badgeClass}">${tx.status}</span></td>
+            <td class="action-cell">${actionHtml}</td>
+          </tr>
+        `;
+      });
+
+      const kpiPending = document.getElementById("kpiApprovalCount");
+      if (kpiPending) kpiPending.textContent = pendingCount;
+    }
+
+
+    let activeWorkspaceId = null;
+
+    const subsidiaryOperations = {
+      feedmills: {
+        title: "Feed Mill Silo Inventory & Batch Production Ledger",
+        headers: ["Batch / Silo ID", "Feed Formula / Grain", "Output / Stock Volume", "Quality & Moisture", "Status"],
+        rows: [
+          ["BATCH-FM-401", "High-Energy Broiler Starter Mash", "48.5 Metric Tons", "11.6% Moisture • QA Passed", "OPTIMAL"],
+          ["SILO-B02", "Yellow Maize Grade-1 Reserve", "120.0 Metric Tons", "12.1% Moisture • Aflatoxin Clear", "OPTIMAL"],
+          ["BATCH-FM-402", "Layer Phase-1 Calcium Pellet", "34.0 Metric Tons", "11.9% Moisture •QA Passed", "OPTIMAL"],
+          ["SILO-C01", "Roasted Soybean Meal Stock", "18.5 Metric Tons", "Reorder Threshold Reached", "ATTENTION"]
+        ]
+      },
+      poultry: {
+        title: "Poultry Flock Health, FCR & Daily Egg Yield Ledger",
+        headers: ["House / Flock ID", "Breed & Bird Count", "Daily Yield / FCR", "Biosecurity & Vaccination", "Status"],
+        rows: [
+          ["HOUSE-L01", "ISA Brown Layers (12,400 Birds)", "11,160 Eggs/Day (90.0%)", "Newcastle Booster Completed", "OPTIMAL"],
+          ["HOUSE-B04", "Cobb 500 Broilers (8,500 Birds)", "1.62 FCR • Avg 2.15 kg", "Bio-Secure • Zero Mortality Spike", "OPTIMAL"],
+          ["HATCHERY-02", "Day-Old Chick Incubation Unit", "15,000 Fertile Eggs", "37.5°C / 55% Humidity Locked", "OPTIMAL"],
+          ["HOUSE-L03", "Point-of-Lay Pullets (6,000 Birds)", "18 Weeks • Pre-Lay Stage", "Vitamin & Deworming Scheduled", "ATTENTION"]
+        ]
+      },
+      construction: {
+        title: "Construction Sites, BOQ Milestones & Heavy Fleet Control",
+        headers: ["Project / Site Code", "Infrastructure Scope", "BOQ Completion & Burn", "Lead Engineer / Safety", "Status"],
+        rows: [
+          ["SITE-KBL-01", "Kabale Regional Commercial Complex", "74% Complete • On Budget", "Eng. T. Kamugisha • 0 Incidents", "OPTIMAL"],
+          ["SITE-KLA-04", "Industrial Agro-Processing Warehouse", "48% Complete • Structural Steel", "Eng. R. Namukasa • QA Verified", "OPTIMAL"],
+          ["SITE-MBR-02", "22km Trunk Road Grading & Drainage", "61% Complete • Earthworks", "Heavy Excavator #3 Servicing", "ATTENTION"]
+        ]
+      },
+      property: {
+        title: "Real Estate Estates, Occupancy & Lease Yield Tracker",
+        headers: ["Estate / Complex", "Unit Allocation", "Occupancy & Annual Yield", "Facility Manager", "Status"],
+        rows: [
+          ["ATHAN HEIGHTS", "48 Luxury Apartments", "96% Occupied • $1.45M/yr", "S. Byaruhanga", "OPTIMAL"],
+          ["ATHAN PLAZA", "24 Commercial Office Suites", "92% Leased • $1.10M/yr", "M. Katusiime", "OPTIMAL"]
+        ]
+      },
+      logistics: {
+        title: "Fleet GPS Dispatch, Cold-Chain & Waybill Tracker",
+        headers: ["Truck / Route ID", "Cargo & Corridor", "Payload & ETA", "Driver / Fuel Telemetry", "Status"],
+        rows: [
+          ["TRK-UG-804", "Feed Mills -> Kabale & Mbarara", "28 Tons • En Route (ETA 2h)", "J. Nuwagaba • 98% Fuel Eff.", "OPTIMAL"],
+          ["TRK-UG-811", "Cold-Chain Poultry -> Kampala Hub", "14 Tons • Temp +2.4°C", "P. Tumusiime • On Schedule", "OPTIMAL"]
+        ]
+      },
+      laundry: {
+        title: "Commercial Linen Batches & Route Dispatch Ledger",
+        headers: ["Contract / Batch ID", "Client Sector", "Daily Volume", "QA & Turnaround", "Status"],
+        rows: [
+          ["LND-HSP-12", "Regional Referral & Private Hospitals", "1,450 kg Sterilized Linen", "Thermal Disinfection Passed", "OPTIMAL"],
+          ["LND-HTL-08", "Lakeview & Executive Hotels", "980 kg Guest & Banquet Linen", "4-Hour Express Turnaround", "OPTIMAL"]
+        ]
+      },
+      advisory: {
+        title: "Corporate Advisory Mandates & Strategy Deliverables",
+        headers: ["Mandate Code", "Client Engagement", "Milestone Progress", "Lead Consultant", "Status"],
+        rows: [
+          ["ADV-2026-09", "Agri-Export Capital Raising ($5M)", "Financial Model Approved", "Managing Partner", "OPTIMAL"],
+          ["ADV-2026-14", "Regional Manufacturing Restructuring", "Phase 2 Audit Underway", "Director of Corporate Finance", "OPTIMAL"]
+        ]
+      }
+    };
+
+    function toggleOpForm() {
+      const box = document.getElementById("opFormBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function renderWorkspaceOperations(subId) {
+      const data = subsidiaryOperations[subId] || {
+        title: "Subsidiary Operations & Telemetry Ledger",
+        headers: ["Unit / Code", "Activity", "Output Metric", "Supervisor / Notes", "Status"],
+        rows: [["OP-001", "Initial Launch Operations", "100% Ready", "Operations Lead", "OPTIMAL"]]
+      };
+
+      document.getElementById("wsOpsTableTitle").textContent = data.title;
+      document.getElementById("wsOpsTableHead").innerHTML = data.headers.map(h => `<th>${h}</th>`).join("");
+      document.getElementById("wsOpsTableBody").innerHTML = data.rows.map(row => {
+        const badge = row[4] === "OPTIMAL" ? "status-cleared" : "status-pending";
+        return `
+          <tr>
+            <td><strong>${row[0]}</strong></td>
+            <td>${row[1]}</td>
+            <td>${row[2]}</td>
+            <td>${row[3]}</td>
+            <td><span class="status-pill ${badge}">${row[4]}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      // Hide add button for read-only Investors
+      const isInvestor = currentUserRole.includes("Investor");
+      document.getElementById("btnAddOpRecord").style.display = isInvestor ? "none" : "inline-block";
+    }
+
+    function submitOpRecord() {
+      const f1 = document.getElementById("opField1").value.trim();
+      const f2 = document.getElementById("opField2").value.trim();
+      const f3 = document.getElementById("opField3").value.trim();
+      const st = document.getElementById("opFieldStatus").value;
+
+      if (!f1 || !f2 || !f3) return alert("Please complete all operational fields.");
+
+      if (!subsidiaryOperations[activeWorkspaceId]) {
+        subsidiaryOperations[activeWorkspaceId] = {
+          title: "Subsidiary Operations & Telemetry Ledger",
+          headers: ["Unit / Code", "Activity", "Output Metric", "Supervisor / Notes", "Status"],
+          rows: []
+        };
+      }
+
+      subsidiaryOperations[activeWorkspaceId].rows.unshift([f1.toUpperCase(), "Field / Plant Entry", f2, f3, st]);
+      document.getElementById("opField1").value = "";
+      document.getElementById("opField2").value = "";
+      document.getElementById("opField3").value = "";
+      toggleOpForm();
+      renderWorkspaceOperations(activeWorkspaceId);
+      addAuditLog(`[Operations ERP] Logged new operational record (${f1.toUpperCase()}: ${f2}) in ${activeWorkspaceId.toUpperCase()}.`);
+    }
+    function toggleHrForm() {
+      const box = document.getElementById("hrFormBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function submitNewStaff() {
+      if (!activeWorkspaceId) return;
+      const sub = subsidiaries.find(s => s.id === activeWorkspaceId);
+      if (!sub) return;
+
+      const name = document.getElementById("hrStaffName").value.trim();
+      const role = document.getElementById("hrStaffRole").value.trim();
+      const dept = document.getElementById("hrStaffDept").value;
+      const contract = document.getElementById("hrStaffStatus").value;
+
+      if (!name || !role) {
+        return alert("Please enter both the staff member's full name and job title.");
+      }
+
+      // Add to sub.leaders array and increment sub.staff headcount
+      const entry = `${name} — ${role} (${dept} • ${contract})`;
+      if (!Array.isArray(sub.leaders)) sub.leaders = [];
+      sub.leaders.unshift(entry);
+
+      const currentCount = parseInt(sub.staff, 10) || sub.leaders.length;
+      sub.staff = currentCount + 1;
+
+      // Update UI immediately
+      document.getElementById("wsStaff").textContent = sub.staff;
+      document.getElementById("wsStaffList").innerHTML = sub.leaders.map(l => `<li>${l}</li>`).join('');
+
+      // Clear inputs, close form, log to Founder Audit Log & save state
+      document.getElementById("hrStaffName").value = "";
+      document.getElementById("hrStaffRole").value = "";
+      toggleHrForm();
+
+      addAuditLog(`[HR Module] Onboarded ${name} (${role}) to ${sub.name}. New headcount: ${sub.staff}.`);
+      if (typeof savePlatformState === "function") savePlatformState();
+    }
+    function getDefaultDocs(sub) {
+      return [
+        {
+          id: "DOC-2026-01",
+          title: `2026 Board-Approved Operating Budget — ${sub.name}`,
+          category: "Finance & Budget",
+          access: "Board & Investor Cleared",
+          date: "2026-01-15",
+          notes: `Approved capital allocation, revenue targets (${sub.revenue}), and quarterly disbursement ceilings for ${sub.name}.`
+        },
+        {
+          id: "DOC-2026-02",
+          title: "Standard Operating Procedures & ISO QA Manual",
+          category: "Operations & SOP",
+          access: "Executive & Management",
+          date: "2026-03-04",
+          notes: `Mandatory operational workflows, safety compliance protocols, and field quality assurance benchmarks.`
+        },
+        {
+          id: "DOC-2026-03",
+          title: "Q1–Q3 Audited Financial & Tax Compliance Ledger",
+          category: "Audit & Compliance",
+          access: "Founder / Super Admin Only",
+          date: "2026-10-12",
+          notes: `Verified internal audit ledger, statutory tax filings, and multi-currency reconciliation logs.`
+        }
+      ];
+    }
+
+    function toggleDocForm() {
+      const box = document.getElementById("docFormBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function renderWorkspaceDocs() {
+      if (!activeWorkspaceId) return;
+      const sub = subsidiaries.find(s => s.id === activeWorkspaceId);
+      if (!sub) return;
+
+      if (!Array.isArray(sub.documents)) {
+        sub.documents = getDefaultDocs(sub);
+      }
+
+      const filter = document.getElementById("docFilterSelect")?.value || "ALL";
+      const list = document.getElementById("wsDocList");
+      if (!list) return;
+
+      const filtered = filter === "ALL"
+        ? sub.documents
+        : sub.documents.filter(d => d.category === filter);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<li class="sub-text">No documents filed under "${filter}" yet.</li>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(doc => `
+        <li style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+          <div>
+            <span>📄 ${doc.title}</span><br>
+            <small class="sub-text">${doc.category} &bull; ${doc.access} &bull; ${doc.date}</small>
+          </div>
+          <button class="btn-outline btn-sm" onclick="openDocModal('${doc.id}')">Inspect</button>
+        </li>
+      `).join('');
+    }
+
+    function submitNewDocument() {
+      if (!activeWorkspaceId) return;
+      const sub = subsidiaries.find(s => s.id === activeWorkspaceId);
+      if (!sub) return;
+
+      const title = document.getElementById("docTitleInput").value.trim();
+      const category = document.getElementById("docCategoryInput").value;
+      const access = document.getElementById("docAccessInput").value;
+      const notes = document.getElementById("docNotesInput").value.trim() || "Encrypted executive record registered in Athan ONE Vault.";
+
+      if (!title) return alert("Please enter a document title.");
+
+      if (!Array.isArray(sub.documents)) sub.documents = getDefaultDocs(sub);
+
+      const docId = "DOC-" + Math.floor(1000 + Math.random() * 9000);
+      const today = new Date().toISOString().split("T")[0];
+
+      sub.documents.unshift({ id: docId, title, category, access, date: today, notes });
+
+      document.getElementById("docTitleInput").value = "";
+      document.getElementById("docNotesInput").value = "";
+      toggleDocForm();
+      renderWorkspaceDocs();
+
+      addAuditLog(`[Document Vault] Registered & encrypted "${title}" (${category}) under ${sub.name}.`);
+      if (typeof savePlatformState === "function") savePlatformState();
+    }
+
+    function openDocModal(docId) {
+      if (!activeWorkspaceId) return;
+      const sub = subsidiaries.find(s => s.id === activeWorkspaceId);
+      if (!sub || !Array.isArray(sub.documents)) return;
+
+      const doc = sub.documents.find(d => d.id === docId);
+      if (!doc) return;
+
+      // Enforce Founder-only clearance check
+      if (doc.access === "Founder / Super Admin Only" && !currentUserRole.includes("Founder")) {
+        addAuditLog(`[Security Alert] Blocked unauthorized access attempt to "${doc.title}" by ${currentUserRole}.`);
+        return alert("ACCESS DENIED: This document requires Founder / Super Admin clearance.");
+      }
+
+      document.getElementById("docViewCategory").textContent = `${doc.category.toUpperCase()} • ${doc.id}`;
+      document.getElementById("docViewTitle").textContent = doc.title;
+      document.getElementById("docViewMeta").textContent = `Clearance: ${doc.access} • Filed: ${doc.date} • SHA-256 Verified`;
+      document.getElementById("docViewNotes").textContent = doc.notes;
+
+      const modal = document.getElementById("docViewerModal");
+      modal.style.display = "flex";
+
+      addAuditLog(`[Document Vault] Decrypted & inspected "${doc.title}" (${sub.name}).`);
+    }
+
+    function closeDocModal() {
+      document.getElementById("docViewerModal").style.display = "none";
+    }
+    function toggleProcureForm() {
+      const box = document.getElementById("procureFormBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function renderWorkspaceProcurement() {
+      if (!activeWorkspaceId) return;
+      const sub = subsidiaries.find(s => s.id === activeWorkspaceId);
+      const tbody = document.getElementById("wsProcureTableBody");
+      const header = document.getElementById("procCostHeader");
+      if (!sub || !tbody) return;
+
+      if (header) header.textContent = `Est. Cost (${activeCurrency})`;
+      if (!Array.isArray(sub.procurements)) {
+        sub.procurements = [
+          {
+            poId: "PO-2026-101",
+            item: "Quarterly Operational Supplies & QA Kit",
+            category: "Raw Materials & Feed",
+            usdAmount: 4200,
+            txId: "TX-8810"
+          }
+        ];
+      }
+
+      tbody.innerHTML = sub.procurements.map(po => {
+        // Pull live approval status directly from the main Group Finance Ledger
+        const linkedTx = ledgerTransactions.find(t => t.id === po.txId);
+        const liveStatus = linkedTx ? linkedTx.status : "CLEARED";
+        const badgeClass = liveStatus === "PENDING" ? "status-pending" : (liveStatus === "REJECTED" ? "status-rejected" : "status-cleared");
+
+        return `
+          <tr>
+            <td><strong>${po.poId}</strong></td>
+            <td>${po.item}</td>
+            <td>${po.category}</td>
+            <td class="amt-out">${formatMoney(po.usdAmount)}</td>
+            <td><span class="status-pill ${badgeClass}">${liveStatus}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function submitProcurement() {
+      if (!activeWorkspaceId) return;
+      const sub = subsidiaries.find(s => s.id === activeWorkspaceId);
+      if (!sub) return;
+
+      const item = document.getElementById("procItemInput").value.trim();
+      const category = document.getElementById("procCatInput").value;
+      const currency = document.getElementById("procCurrInput").value;
+      const rawAmount = parseFloat(document.getElementById("procAmountInput").value);
+
+      if (!item || isNaN(rawAmount) || rawAmount <= 0) {
+        return alert("Please enter a valid item description and positive requisition cost.");
+      }
+
+      const usdAmount = currency === "UGX" ? (rawAmount / UGX_RATE) : rawAmount;
+      const requiresFounder = usdAmount >= 10000;
+      const status = requiresFounder ? "PENDING" : "CLEARED";
+
+      const poId = "PO-" + Math.floor(2000 + Math.random() * 8000);
+      const txId = "TX-" + Math.floor(9100 + Math.random() * 899);
+
+      if (!Array.isArray(sub.procurements)) sub.procurements = [];
+      sub.procurements.unshift({ poId, item, category, usdAmount, txId });
+
+      // Automatically post to the main Group Finance Ledger
+      ledgerTransactions.unshift({
+        id: txId,
+        sub: sub.name,
+        desc: `[${poId}] ${item} (${category})`,
+        type: "Disbursement",
+        amount: usdAmount,
+        status
+      });
+
+      document.getElementById("procItemInput").value = "";
+      document.getElementById("procAmountInput").value = "";
+      toggleProcureForm();
+      renderWorkspaceProcurement();
+      renderLedger();
+
+      addAuditLog(`[Procurement] Raised ${poId} for ${sub.name} (${formatMoney(usdAmount)}) — Linked to ${txId} (${status}).`);
+      if (typeof savePlatformState === "function") savePlatformState();
+    }
+
+    function openWorkspace(id) {
+      const sub = subsidiaries.find(s => s.id === id);
+      if (!sub) return;
+      activeWorkspaceId = id;
+      renderWorkspaceOperations(id);
+      document.getElementById('wsLogo').src = sub.logo;
+      document.getElementById('wsLogo').src = sub.logo;
+      document.getElementById('wsTitle').textContent = sub.name;
+      document.getElementById('wsTagline').textContent = sub.tagline;
+      document.getElementById('wsProfile').textContent = sub.profile;
+      document.getElementById('wsVision').textContent = sub.vision;
+      document.getElementById('wsMission').textContent = sub.mission;
+      document.getElementById('wsRevenue').textContent = formatCompactCurrency(sub.revenue);
+      document.getElementById('wsProjects').textContent = sub.projects;
+      document.getElementById('wsStaff').textContent = sub.staff;
+      document.getElementById('wsModuleTitle').textContent = sub.moduleTitle;
+      document.getElementById('wsModuleDesc').textContent = sub.moduleDesc;
+      document.getElementById('wsPlanList').innerHTML = sub.plan.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('wsServicesList').innerHTML = sub.services.map(s => `<li>${s}</li>`).join('');
+      document.getElementById('wsStaffList').innerHTML = sub.leadership.map(l => `<li>&#128100; ${l}</li>`).join('');
+   renderWorkspaceDocs();
+   renderWorkspaceProcurement();
+
+      switchWsTab('overview', document.querySelector('.ws-tabs .tab-btn'));
+      goToScreen('screen-workspace');
+      
+    }
+
+    function switchWsTab(tabName, btn) {
+      document.querySelectorAll('.ws-tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function addAuditLog(text) {
+      const list = document.getElementById('auditLogList');
+      const li = document.createElement('li');
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      li.innerHTML = `<span>[${time}]</span> ${text}`;
+      list.prepend(li);
+    }
+
+    function openAddModal() { document.getElementById('addSubModal').style.display = 'flex'; }
+    function closeAddModal() { document.getElementById('addSubModal').style.display = 'none'; }
+
+    function addNewSubsidiary() {
+      const name = document.getElementById('newSubName').value.trim();
+      const tagline = document.getElementById('newSubTagline').value.trim() || "EXCELLENCE. GROWTH. IMPACT.";
+      const desc = document.getElementById('newSubDesc').value.trim() || "Newly chartered Athan Corp subsidiary workspace.";
+      if (!name) return alert("Please enter a subsidiary name.");
+
+      subsidiaries.push({
+        id: 'sub-' + Date.now(),
+        name: name.toUpperCase(),
+        tagline: tagline.toUpperCase(),
+        logo: "logo.jpg",
+        revenue: "$0 (New)",
+        projects: "Launch Phase",
+        staff: "12",
+        profile: desc,
+        vision: "Scaling innovation and operational excellence under Athan Corp.",
+        mission: desc,
+        plan: ["Phase 1: Infrastructure & team onboarding", "Phase 2: Market launch & client acquisition"],
+        services: ["Core Enterprise Operations", "Strategic Subsidiary Services"],
+        moduleTitle: "Custom Subsidiary Operations Module",
+        moduleDesc: "Modular ERP workspace ready for custom workflows and AI automation.",
+        leadership: ["Interim Managing Director", "Operations Lead"]
+      });
+
+      renderSubsidiaries();
+      addAuditLog(`[Founder Governance] Created new subsidiary workspace: ${name.toUpperCase()}`);
+      document.getElementById('newSubName').value = '';
+      document.getElementById('newSubTagline').value = '';
+      document.getElementById('newSubDesc').value = '';
+      closeAddModal();
+    }
+
+    function toggleAI() {
+      document.getElementById('aiDrawer').classList.toggle('open');
+    }
+    function getAIChatStorageKey() {
+      const safeRole = (currentUserRole || "GUEST").replace(/[^a-zA-Z0-9]/g, "_");
+      const safeSub = (assignedSubsidiary || "ALL").replace(/[^a-zA-Z0-9]/g, "_");
+      return `ATHAN_AI_HISTORY_${safeRole}_${safeSub}`;
+    }
+
+    function saveUserAIChat() {
+      const box = document.getElementById("aiMessages");
+      if (!box) return;
+      const queries = Array.from(box.querySelectorAll(".ai-msg.user")).map(el => el.textContent);
+      localStorage.setItem(getAIChatStorageKey(), JSON.stringify(queries));
+    }
+
+    function renderUserAIChat() {
+      const box = document.getElementById("aiMessages");
+      if (!box) return;
+
+      const scopeText = assignedSubsidiary === "ALL" ? "the Athan Corp portfolio" : assignedSubsidiary;
+      box.innerHTML = `<div class="ai-msg bot">Welcome, <strong>${currentUserRole}</strong>. This private session is scoped strictly to <strong>${scopeText}</strong> (${activeCurrency}). Ask me for live metrics or step-by-step guidance on your authorized tools.</div>`;
+
+      const saved = JSON.parse(localStorage.getItem(getAIChatStorageKey()) || "[]");
+      saved.forEach(q => {
+        const uDiv = document.createElement("div");
+        uDiv.className = "ai-msg user";
+        uDiv.textContent = q;
+        box.appendChild(uDiv);
+
+        const bDiv = document.createElement("div");
+        bDiv.className = "ai-msg bot";
+        bDiv.innerHTML = generateLiveRBACResponse(q);
+        box.appendChild(bDiv);
+      });
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function clearUserAIChat() {
+      if (!confirm("Delete your private Athan AI chat history for this role?")) return;
+      localStorage.removeItem(getAIChatStorageKey());
+      renderUserAIChat();
+      addAuditLog(`[Athan AI] ${currentUserRole} cleared their private AI chat history.`);
+    }
+ 
+    function sendQuickPrompt(promptText) {
+      const input = document.getElementById("aiInput");
+      if (input) input.value = promptText;
+      sendAIMessage();
+    }
+
+    function sendAIMessage() {
+      const input = document.getElementById("aiInput");
+      const box = document.getElementById("aiMessages");
+      if (!input || !box) return;
+
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      const userDiv = document.createElement("div");
+      userDiv.className = "ai-msg user";
+      userDiv.textContent = userText;
+      box.appendChild(userDiv);
+
+      input.value = "";
+
+      const replyHtml = generateLiveRBACResponse(userText);
+      const botDiv = document.createElement("div");
+      botDiv.className = "ai-msg bot";
+      botDiv.innerHTML = replyHtml;
+      box.appendChild(botDiv);
+
+      box.scrollTop = box.scrollHeight;
+        box.scrollTop = box.scrollHeight;
+   saveUserAIChat();
+   addAuditLog(`[Athan AI] Processed scoped query for ${currentUserRole}.`);
+      addAuditLog(`[Athan AI] Processed scoped query for ${currentUserRole}.`);
+    }
+
+    function generateLiveRBACResponse(rawQuery) {
+      const q = rawQuery.toLowerCase();
+      const isFounder = currentUserRole.includes("Founder");
+      const isDirector = currentUserRole.includes("Director");
+      const isManager = currentUserRole.includes("Subsidiary Manager");
+      const isInvestor = currentUserRole.includes("Investor");
+
+      const asksFounderSecrets =
+        q.includes("ceo") || q.includes("founder") || q.includes("super admin") ||
+        q.includes("audit log") || q.includes("reset data") || q.includes("add subsidiary") ||
+        q.includes("register subsidiary") || q.includes("authorize payout") || q.includes("approve payout");
+
+      if (!isFounder && asksFounderSecrets) {
+        addAuditLog(`[AI Security Guardrail] Restricted Founder-level workflow inquiry from ${currentUserRole}.`);
+        return `<strong>Access Boundary Enforced (${currentUserRole}):</strong><br>
+          I can only assist with modules and workflows authorized for your current role. Executive Master Controls, Super Admin approvals, and the Immutable Founder Audit Log are restricted.<br><br>
+          <em>Ask me how to use your authorized workspace tools, review your permitted metrics, or generate an operational summary.</em>`;
+      }
+
+      if (isManager && (q.includes("other subsidiar") || q.includes("all companies") || q.includes("group revenue"))) {
+        return `<strong>Subsidiary Scope Enforced (${assignedSubsidiary}):</strong><br>
+          Your workspace is scoped strictly to <strong>${assignedSubsidiary}</strong>. Cross-subsidiary financial comparisons are restricted to Group Executive and Board levels.`;
+      }
+
+      const scopedSubs = (assignedSubsidiary === "ALL")
+        ? subsidiaries
+        : subsidiaries.filter(s => s.name.toLowerCase() === assignedSubsidiary.toLowerCase());
+
+      const scopedTxs = (assignedSubsidiary === "ALL")
+        ? ledgerTransactions
+        : ledgerTransactions.filter(t => t.sub.toLowerCase() === assignedSubsidiary.toLowerCase());
+
+      let totalInflow = 0;
+      let totalOutflow = 0;
+      let pendingTxs = [];
+
+      scopedTxs.forEach(t => {
+        if (t.status === "REJECTED") return;
+        if (t.type === "Revenue") totalInflow += t.amount;
+        else totalOutflow += t.amount;
+        if (t.status === "PENDING") pendingTxs.push(t);
+      });
+
+      const netCash = totalInflow - totalOutflow;
+      const totalStaff = scopedSubs.reduce((sum, s) => sum + (parseInt(s.staff, 10) || 0), 0);
+      const totalDocs = scopedSubs.reduce((sum, s) => sum + (Array.isArray(s.documents) ? s.documents.length : 3), 0);
+
+      if (q.includes("how") || q.includes("help") || q.includes("guide") || q.includes("use") || q.includes("where")) {
+        if (isInvestor) {
+          return `<strong>Investor / Board Navigation Guide:</strong><br>
+            &bull; <strong>Switch Currency:</strong> Use the top-left <em>Currency (USD/UGX)</em> selector to view live converted figures.<br>
+            &bull; <strong>Portfolio Oversight:</strong> Click any subsidiary logo card to inspect its 20-Year Business Plan, live operations, and staff count.<br>
+            &bull; <strong>Board Documents:</strong> Inside any subsidiary, open <em>Finance, HR &amp; Documents</em> and click <strong>Inspect</strong> on Board-cleared records.`;
+        }
+        if (isManager) {
+          return `<strong>Subsidiary Manager Guide (${assignedSubsidiary}):</strong><br>
+            &bull; <strong>Record Transactions:</strong> On your dashboard ledger, click <strong>+ Record Transaction / Payout</strong> (disbursements &ge; $10,000 / UGX 37M route automatically for executive sign-off).<br>
+            &bull; <strong>Log Field Operations:</strong> Open <strong>${assignedSubsidiary}</strong> &rarr; <em>Services &amp; Operations</em> &rarr; <strong>+ Log Operational Record</strong>.<br>
+            &bull; <strong>HR &amp; Vault:</strong> Open <em>Finance, HR &amp; Documents</em> to click <strong>+ Onboard Staff</strong> or <strong>+ Register Document</strong>.`;
+        }
+        if (isDirector) {
+          return `<strong>Group Director Navigation Guide:</strong><br>
+            &bull; <strong>Cross-Subsidiary Ledger:</strong> Filter transactions by company using the <em>Filter by Subsidiary</em> dropdown and record new entries.<br>
+            &bull; <strong>Workspace Oversight:</strong> Open any subsidiary card to monitor operational telemetry, onboard staff via <strong>+ Onboard Staff</strong>, or file records in the <strong>Document Vault</strong>.`;
+        }
+        return `<strong>Founder / Super Admin Command Guide:</strong><br>
+          &bull; <strong>Payment Authorization:</strong> In the Group Finance Ledger, click <strong>Authorize</strong> or <strong>Reject</strong> on any pending disbursement &ge; $10,000 (UGX 37M).<br>
+          &bull; <strong>Expand Ecosystem:</strong> Click <strong>+ Add New Subsidiary</strong> at the top right to launch a new company workspace.<br>
+          &bull; <strong>HR, Vault &amp; Operations:</strong> Enter any subsidiary card to log field metrics, onboard staff, or inspect encrypted vault documents.`;
+      }
+
+      if (q.includes("financ") || q.includes("revenue") || q.includes("ledger") || q.includes("cash") || q.includes("money") || q.includes("summary")) {
+        const scopeLabel = assignedSubsidiary === "ALL" ? "Athan Corp Group" : assignedSubsidiary;
+        let response = `<strong>Live Financial Snapshot (${scopeLabel} — ${activeCurrency}):</strong><br>
+          &bull; <strong>Recorded Inflows:</strong> ${formatMoney(totalInflow)}<br>
+          &bull; <strong>Recorded Disbursements:</strong> ${formatMoney(totalOutflow)}<br>
+          &bull; <strong>Net Ledger Position:</strong> ${formatMoney(netCash)}<br>
+          &bull; <strong>Active Transactions Tracked:</strong> ${scopedTxs.length}`;
+
+        if (!isInvestor && pendingTxs.length > 0) {
+          response += `<br>&bull; <strong>Pending Sign-Offs:</strong> ${pendingTxs.length} disbursement(s) awaiting authorization.`;
+        }
+        return response;
+      }
+
+      if (q.includes("approv") || q.includes("pending") || q.includes("govern") || q.includes("security") || q.includes("status")) {
+        if (isInvestor) {
+          return `<strong>Governance &amp; Compliance Assurance:</strong><br>
+            &bull; <strong>Encryption Status:</strong> AES-256 &amp; Multi-Factor Authentication active across all ${scopedSubs.length} portfolio entities.<br>
+            &bull; <strong>Payment Controls:</strong> Automated dual-threshold controls active on all capital disbursements.`;
+        }
+
+        const pendingList = pendingTxs.length > 0
+          ? pendingTxs.map(p => `${p.id} (${p.sub}: ${formatMoney(p.amount)})`).join(", ")
+          : "None — all disbursements cleared";
+        return `<strong>Live Governance &amp; Risk Check:</strong><br>
+          &bull; <strong>Pending Approvals (&ge; $10,000):</strong> ${pendingTxs.length} (${pendingList})<br>
+          &bull; <strong>Vault Documents Indexed:</strong> ${totalDocs} encrypted record(s)<br>
+          &bull; <strong>Security Shield:</strong> Active &bull; RBAC Boundary Enforced for ${currentUserRole}.`;
+      }
+
+      // 6. LIVE HR, STAFFING & SYNERGY INSIGHTS
+      if (q.includes("staff") || q.includes("hr") || q.includes("worker") || q.includes("synerg") || q.includes("growth") || q.includes("operat")) {
+        const scopeLabel = assignedSubsidiary === "ALL" ? `all ${scopedSubs.length} subsidiaries` : assignedSubsidiary;
+        return `<strong>Live Workforce &amp; Operational Intelligence (${scopeLabel}):</strong><br>
+          &bull; <strong>Active Headcount:</strong> ${totalStaff} personnel across ${scopedSubs.length} operating unit(s).<br>
+          &bull; <strong>Vault Compliance:</strong> ${totalDocs} active SOPs, contracts &amp; budgets indexed.<br>
+          &bull; <strong>Strategic Insight:</strong> ${isManager
+            ? `Prioritize timely operational logging in ${assignedSubsidiary} to maintain 100% KPI telemetry accuracy.`
+            : `Cross-linking Athan Feed Mills, Poultry Services, and Logistics reduces internal supply-chain unit costs while Athan Construction and Property Development anchor long-term asset appreciation.`}`;
+      }
+
+      // 7. DEFAULT ROLE-AWARE FALLBACK
+      return `<strong>Athan AI Ready (${currentUserRole}):</strong><br>
+        I am currently tracking <strong>${scopedSubs.length}</strong> authorized workspace(s), <strong>${scopedTxs.length}</strong> ledger entries, and <strong>${totalStaff}</strong> staff members.<br><br>
+        Try asking:<br>
+        &bull; <em>"Give me a live financial summary"</em><br>
+        &bull; <em>"How do I use my workspace?"</em><br>
+        &bull; <em>"Check workforce and operational status"</em>`;
+    }
+    function exportExecutiveReport() {
+      const scopeLabel = assignedSubsidiary === "ALL" ? "Athan Corp Group" : assignedSubsidiary;
+      addAuditLog(`[Executive Reporting] ${currentUserRole} exported ${scopeLabel} Board Report (${activeCurrency}).`);
+      if (typeof savePlatformState === "function") savePlatformState();
+      window.print();
+    }
+    
+        // =========================================================
+    // PERMANENT BROWSER STORAGE ENGINE (localStorage)
+    // =========================================================
+    const STORAGE_KEY = "ATHAN_ONE_ENTERPRISE_STATE_V1";
+
+    function savePlatformState() {
+      const state = {
+        subsidiaries,
+        ledgerTransactions,
+        subsidiaryOperations,
+        auditHtml: document.getElementById("auditLogList").innerHTML
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadPlatformState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const saved = JSON.parse(raw);
+        if (saved.subsidiaries) {
+          subsidiaries.length = 0;
+          saved.subsidiaries.forEach(s => subsidiaries.push(s));
+        }
+        if (saved.ledgerTransactions) {
+          ledgerTransactions.length = 0;
+          saved.ledgerTransactions.forEach(t => ledgerTransactions.push(t));
+        }
+        if (saved.subsidiaryOperations) {
+          Object.assign(subsidiaryOperations, saved.subsidiaryOperations);
+        }
+        if (saved.auditHtml) {
+          document.getElementById("auditLogList").innerHTML = saved.auditHtml;
+        }
+      } catch (err) {
+        console.error("Failed to load saved Athan ONE state:", err);
+      }
+    }
+
+    function resetPlatformData() {
+      if (!confirm("Founder Governance Confirmation: Reset all prototype ledgers, subsidiaries, and audit logs back to default?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+    
+
+    // Automatically save state whenever key actions occur
+    const _origSubmitTx = submitTransaction;
+    submitTransaction = function() { _origSubmitTx(); savePlatformState(); };
+
+    const _origAuthorizeTx = authorizeTx;
+    authorizeTx = function(txId, decision) { _origAuthorizeTx(txId, decision); savePlatformState(); };
+
+    const _origAddSub = addNewSubsidiary;
+    addNewSubsidiary = function() { _origAddSub(); savePlatformState(); };
+
+    const _origSubmitOp = submitOpRecord;
+    submitOpRecord = function() { _origSubmitOp(); savePlatformState(); };
+
+    const _origAddAudit = addAuditLog;
+    addAuditLog = function(text) { _origAddAudit(text); savePlatformState(); };
+
+    const _origApplyPerms = applyRolePermissions;
+    applyRolePermissions = function() {
+      _origApplyPerms();
+      const btnReset = document.getElementById("btnResetData");
+      if (btnReset) btnReset.style.display = currentUserRole.includes("Founder") ? "inline-block" : "none";
+    };
+
+    // Load saved data immediately on page open
+    loadPlatformState();
+
+  </script>
+
+</body>
+</html>
